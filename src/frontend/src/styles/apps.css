@@ -1,0 +1,252 @@
+/* Apps screen: список приложений и управление разрешениями (M3-переменные). */
+.apps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+  padding-top: 4px;
+}
+.apCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.apHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.apIconBadgeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.apTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.apHint {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.apRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.apRow .m3Field {
+  flex: 0 1 240px;
+  min-width: 180px;
+}
+.apStatus {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- Список приложений --- */
+.apList {
+  display: flex;
+  flex-direction: column;
+  max-height: 480px;
+  overflow: auto;
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface-container-high);
+}
+.apItem {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px;
+}
+.apItem + .apItem {
+  border-top: 1px solid var(--outline-variant);
+}
+.apItem > m3e-button {
+  flex-shrink: 0;
+}
+.apIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-container-highest);
+}
+.apIcon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+.apIconFallback {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-container, var(--surface-container-highest));
+  color: var(--on-primary-container, var(--on-surface));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+.apMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.apName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+.apNameClickable {
+  cursor: pointer;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+.apNameClickable:hover {
+  text-decoration: underline;
+}
+.apNameClickable:focus-visible {
+  outline: 2px solid var(--outline, currentColor);
+  outline-offset: 2px;
+}
+.apPkg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--on-surface-variant);
+}
+.apBadge {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  background: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+}
+.apPkgRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.apActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.apActions::-webkit-scrollbar {
+  display: none;
+}
+.apActionBtn {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0;
+}
+.apActionBtn svg {
+  width: 18px;
+  height: 18px;
+}
+.apEmpty {
+  padding: 12px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+/* --- Оперативная память (перенесено из «Анализа») --- */
+.apBar {
+  height: 18px;
+  border-radius: 9px;
+  background: var(--surface-container-highest, rgba(128, 128, 128, 0.2));
+  overflow: hidden;
+}
+.apBarFill {
+  height: 100%;
+  border-radius: 9px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.apRamSummary {
+  font-size: 14px;
+}
+.apProcPss {
+  flex: none;
+  min-width: 64px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--on-surface-variant);
+}
+
+/* --- Легенда действий строки приложения --- */
+.apLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.apLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+.apLegendItem svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Список разрешений --- */
+.apPermName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.apPermGranted {
+  background: var(--primary-container, var(--surface-container-highest));
+  color: var(--on-primary-container, var(--on-surface-variant));
+}
+.apPermDenied {
+  background: var(--error-container, var(--surface-container-highest));
+  color: var(--on-error-container, var(--on-surface-variant));
+}

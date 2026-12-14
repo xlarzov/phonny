@@ -1,0 +1,253 @@
+This test checks that hover reports the sizes of vars/types,
+and the offsets of struct fields.
+
+Notes:
+- this only works on the declaring identifier, not on refs.
+- the size of a type is undefined if it depends on type parameters.
+- the offset of a field is undefined if it or any preceding field
+  has undefined size/alignment.
+- the test's size expectations assumes a 64-bit machine.
+- requires go1.22 because size information was inaccurate before.
+
+-- settings.json --
+{"analyses": {"unusedfunc": false}}
+
+-- flags --
+-skip_goarch=386,arm
+
+-- go.mod --
+module example.com
+
+go 1.18
+-- a.go --
+package a
+
+type T struct {         //@ hover("T", "T", T)
+	a int		//@ hover("a", "a", a)
+	U U		//@ hover("U", "U", U)
+	y, z int	//@ hover("y", "y", y), hover("z", "z", z)
+}
+
+type U struct {
+	slice []string
+}
+
+type G[T any] struct {
+	p T		//@ hover("p", "p", p)
+	q int		//@ hover("q", "q", q)
+}
+
+var _ struct {
+	Gint    G[int]    //@ hover("Gint",    "Gint",    Gint)
+	Gstring G[string] //@ hover("Gstring", "Gstring", Gstring)
+}
+
+type wasteful struct { //@ hover("wasteful", "wasteful", wasteful)
+	a bool
+	b [2]string
+	c bool
+}
+
+type sizeclass struct { //@ hover("sizeclass", "sizeclass", sizeclass)
+	a [5]*int
+}
+
+type wasteful2 struct { //@ hover("wasteful2", "wasteful2", wasteful2)
+	a bool
+	b int64
+	c bool
+}
+
+type wastefulThreshold struct { //@ hover("wastefulThreshold", "wastefulThreshold", wastefulThreshold)
+	a bool
+	b [3]int64
+	c bool
+}
+
+type alignOrder struct { //@ hover("alignOrder", "alignOrder", alignOrder)
+	a [9]byte
+	b int64
+	c [7]byte
+}
+
+type trailingZero struct { //@ hover("trailingZero", "trailingZero", trailingZero)
+	a int64
+	b struct{}
+}
+
+type trailingAlignedZero struct { //@ hover("trailingAlignedZero", "trailingAlignedZero", trailingAlignedZero)
+	a int32
+	b [0]int64
+}
+
+type leadingZero struct { //@ hover("leadingZero", "leadingZero", leadingZero)
+	a struct{}
+	b int64
+}
+
+type allZero struct { //@ hover("allZero", "allZero", allZero)
+	a struct{}
+	b [0]int64
+}
+
+type trailingZeroPadded struct { //@ hover("trailingZeroPadded", "trailingZeroPadded", trailingZeroPadded)
+	a int64
+	b byte
+	c struct{}
+}
+
+-- @T --
+```go
+type T struct { // size=48 (0x30)
+	a    int //@ hover("a", "a", a)
+	U    U   //@ hover("U", "U", U)
+	y, z int //@ hover("y", "y", y), hover("z", "z", z)
+}
+```
+
+---
+
+[`a.T` on pkg.go.dev](https://pkg.go.dev/example.com#T)
+-- @alignOrder --
+```go
+type alignOrder struct { // size=32 (0x20) (25% wasted)
+	a [9]byte
+	b int64
+	c [7]byte
+}
+```
+-- @allZero --
+```go
+type allZero struct { // size=0
+	a struct{}
+	b [0]int64
+}
+```
+-- @leadingZero --
+```go
+type leadingZero struct { // size=8
+	a struct{}
+	b int64
+}
+```
+-- @trailingAlignedZero --
+```go
+type trailingAlignedZero struct { // size=16 (0x10) (50% wasted)
+	a int32
+	b [0]int64
+}
+```
+-- @trailingZero --
+```go
+type trailingZero struct { // size=16 (0x10) (50% wasted)
+	a int64
+	b struct{}
+}
+```
+-- @trailingZeroPadded --
+```go
+type trailingZeroPadded struct { // size=16 (0x10)
+	a int64
+	b byte
+	c struct{}
+}
+```
+-- @wasteful --
+```go
+type wasteful struct { // size=48 (0x30)
+	a bool
+	b [2]string
+	c bool
+}
+```
+-- @sizeclass --
+```go
+type sizeclass struct { // size=40 (0x28), class=48 (0x30)
+	a [5]*int
+}
+```
+-- @a --
+```go
+field a int // size=8, offset=0
+```
+
+---
+
+@ hover("a", "a", a)
+-- @U --
+```go
+field U U // size=24 (0x18), offset=8
+```
+
+---
+
+@ hover("U", "U", U)
+
+
+---
+
+[`(a.T).U` on pkg.go.dev](https://pkg.go.dev/example.com#T.U)
+-- @wasteful2 --
+```go
+type wasteful2 struct { // size=24 (0x18) (33% wasted)
+	a bool
+	b int64
+	c bool
+}
+```
+-- @wastefulThreshold --
+```go
+type wastefulThreshold struct { // size=40 (0x28) (20% wasted), class=48 (0x30)
+	a bool
+	b [3]int64
+	c bool
+}
+```
+-- @y --
+```go
+field y int // size=8, offset=32 (0x20)
+```
+
+---
+
+@ hover("y", "y", y), hover("z", "z", z)
+-- @z --
+```go
+field z int // size=8, offset=40 (0x28)
+```
+
+---
+
+@ hover("y", "y", y), hover("z", "z", z)
+-- @p --
+```go
+field p T
+```
+
+---
+
+@ hover("p", "p", p)
+-- @q --
+```go
+field q int // size=8
+```
+
+---
+
+@ hover("q", "q", q)
+-- @Gint --
+```go
+field Gint G[int] // size=16 (0x10), offset=0
+```
+
+---
+
+@ hover("Gint",    "Gint",    Gint)
+-- @Gstring --
+```go
+field Gstring G[string] // size=24 (0x18), offset=16 (0x10)
+```
+
+---
+
+@ hover("Gstring", "Gstring", Gstring)

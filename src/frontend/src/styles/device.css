@@ -1,0 +1,97 @@
+/* Device page: extended info cards grid. */
+.device {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+  padding-top: 4px;
+}
+.device .m3CardBody {
+  padding: 12px 16px;
+}
+.deviceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.deviceCardTitle {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.device .deviceCardTitle {
+  margin: 0 0 8px;
+}
+.deviceStateCard .statusCard {
+  margin-top: 4px;
+}
+.deviceToggles {
+  row-gap: 10px;
+}
+.deviceInfoDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.deviceInfoDivider::before,
+.deviceInfoDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--outline-variant, rgba(128, 128, 128, 0.25));
+}
+.deviceInfoDividerLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.deviceEmpty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  font-size: 14px;
+  color: var(--on-surface-variant);
+}
+
+.deviceSelectGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.deviceSelectCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Кнопка «Обновить» в состоянии busy — иконка вращается. */
+.deviceRefreshBusy svg {
+  animation: deviceRefreshSpin 0.9s linear infinite;
+}
+@keyframes deviceRefreshSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Бейдж-предупреждение: выбранное устройство не в состоянии device. */
+.deviceStateBadge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--error, #b3261e);
+  background: color-mix(in srgb, var(--error, #b3261e) 12%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

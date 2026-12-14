@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Phonny</title>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  // Оверлей ошибок: белый экран = смотрим сюда
+  function showErr(prefix, msg, stack) {
+    var d = document.createElement('pre');
+    d.style.cssText = 'position:fixed;inset:auto 0 0 0;z-index:99999;max-height:45vh;overflow:auto;background:#7f1d1d;color:#fff;padding:10px 14px;margin:0;font:12px/1.5 Consolas,monospace;white-space:pre-wrap';
+    d.textContent = prefix + ': ' + msg + (stack ? '\n' + stack : '');
+    document.body.appendChild(d);
+  }
+  window.addEventListener('error', function (e) {
+    showErr('JS ERROR', e.message, e.error && e.error.stack);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    showErr('PROMISE REJECT', String(e.reason), e.reason && e.reason.stack);
+  });
+</script>
+<script src="./src/main.tsx" type="module"></script>
+</body>
+</html>

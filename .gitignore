@@ -1,0 +1,21 @@
+# Dependencies
+**/node_modules/
+**/dist/
+
+# Build artifacts
+*.exe
+*.log
+bin/
+screenshots/
+recordings/
+downloads/
+apks/
+logs/
+macros/
+icons/
+Thumbs.db
+
+# Local Go module archives and proxy logs
+golibs/*.tgz
+golibs/*.tar.gz
+golibs/*.log
