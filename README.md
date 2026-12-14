@@ -43,6 +43,26 @@
 | **Интернет** | Обратный USB-туннель через gnirehtet и USB-тетеринг с телефона на ПК |
 | **Оформление** | Светлая и тёмная темы, акцентные цвета, Material 3 Expressive, настраиваемое окно без рамки |
 
+## Скриншоты
+
+Интерфейс снят в стандартном окне приложения без подключённого устройства.
+
+| Устройство | Приложения |
+| :---: | :---: |
+| ![Устройство](docs/screenshots/01-device.png) | ![Приложения](docs/screenshots/02-apps.png) |
+
+| Файлы | Уведомления |
+| :---: | :---: |
+| ![Файлы](docs/screenshots/03-files.png) | ![Уведомления](docs/screenshots/04-notifications.png) |
+
+| Logcat | Инструменты |
+| :---: | :---: |
+| ![Logcat](docs/screenshots/05-logcat.png) | ![Инструменты](docs/screenshots/06-tools.png) |
+
+| Scrcpy | Настройки |
+| :---: | :---: |
+| ![Scrcpy](docs/screenshots/07-scrcpy.png) | ![Настройки](docs/screenshots/08-settings.png) |
+
 ## Скачать
 
 Готовые сборки публикуются в разделе **[Releases](https://github.com/xlarzov/phonny/releases/latest)**.

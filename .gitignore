@@ -19,3 +19,7 @@ Thumbs.db
 golibs/*.tgz
 golibs/*.tar.gz
 golibs/*.log
+
+# Documentation screenshots (app runtime screenshots stay ignored)
+!docs/screenshots/
+!docs/screenshots/*.png
